@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>三角洲服务赋能网</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- 顶部导航栏 -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo" onclick="navigateTo('home')">
+                <div class="logo-icon">Δ</div>
+                <h1 class="logo-text">三角洲服务赋能网</h1>
+            </div>
+            <nav class="nav">
+                <a href="#" onclick="navigateTo('home')" class="nav-link">首页</a>
+            </nav>
+            <button class="cart-btn" onclick="navigateTo('cart')">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+                </svg>
+                <span class="cart-count" id="cartCount">0</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- 主内容区域 -->
+    <main class="main-content" id="mainContent">
+        <!-- 内容将由JavaScript动态加载 -->
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <div class="footer-logo">Δ</div>
+                <div class="footer-info">
+                    <h3>三角洲服务赋能网</h3>
+                    <p>专业游戏服务平台</p>
+                </div>
+            </div>
+            <div class="footer-contact">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/>
+                </svg>
+                <a href="mailto:2957688854@qq.com">2957688854@qq.com</a>
+            </div>
+            <div class="footer-copyright">
+                © 2024 三角洲服务赋能网. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- 结算弹窗 -->
+    <div class="modal" id="checkoutModal">
+        <div class="modal-content">
+            <h2 class="modal-title">结算订单</h2>
+            <div class="order-summary">
+                <h3>订单信息</h3>
+                <div id="orderItems"></div>
+                <div class="order-total">
+                    <span>总计</span>
+                    <span class="total-price" id="modalTotal">¥0</span>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>请输入您的游戏ID</label>
+                <input type="text" id="gameIdInput" placeholder="请输入游戏ID">
+            </div>
+            <div class="modal-buttons">
+                <button class="btn btn-secondary" onclick="closeModal()">返回修改</button>
+                <button class="btn btn-primary" onclick="confirmOrder()">确认下单</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 订单成功弹窗 -->
+    <div class="modal" id="successModal">
+        <div class="modal-content success-content">
+            <div class="success-icon">✓</div>
+            <h2>订单提交成功!</h2>
+            <p>您的游戏ID: <span id="successGameId"></span></p>
+            <p>我们将尽快为您安排服务，请保持联系畅通</p>
+            <button class="btn btn-primary" onclick="closeSuccessModal()">继续购物</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
